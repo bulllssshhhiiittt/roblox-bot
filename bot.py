@@ -146,6 +146,8 @@ async def main():
     _runner = _web.AppRunner(_app)
     await _runner.setup()
     await _web.TCPSite(_runner, "0.0.0.0", int(_os.getenv("PORT", "8080"))).start()
+    from proxy import start as _start_proxy
+    await _start_proxy()
     asyncio.create_task(daily_check())
     await dp.start_polling(bot)
 
