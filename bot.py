@@ -138,6 +138,14 @@ async def daily_check():
 
 async def main():
     # Запускаем ежедневную проверку в фоне
+    # Render ждёт порт — поднимем минимальный HTTP-сервер на PORT
+    import os as _os, asyncio as _aio
+    from aiohttp import web as _web
+    async def _health(req):
+        return _web.Response(text="ok")
+    runner = _web.AppRunner(_web.Application())
+    _aio.create_task(runner.setup())
+    _aio.create_task(_web.TCPSite(runner, "0.0.0.0", int(_os.getenv("PORT", "8080"))).start())
     asyncio.create_task(daily_check())
     await dp.start_polling(bot)
 
