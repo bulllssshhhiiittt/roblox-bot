@@ -9,8 +9,8 @@ from aiohttp import web
 # через официальный домен, который у сервера Render открыт.
 
 ROUTES = [
-    ("/v1/games/search", "https://games.roproxy.com/v1/games/search"),
-    ("/v1/games/get-game-info", "https://games.roproxy.com/v1/games/get-game-info"),
+    ("/v1/games/search", "https://games.roblox.com/v1/games/search"),
+    ("/v1/games/get-game-info", "https://games.roblox.com/v1/games/get-game-info"),
 ]
 
 async def handle(request):
@@ -25,6 +25,7 @@ async def handle(request):
                 )
                 with urllib.request.urlopen(req, timeout=15) as resp:
                     body = resp.read()
+                print("[proxy] got", len(body), "bytes from", target)
                 return web.Response(body=body, content_type="application/json")
             except Exception:
                 return web.Response(text='{"errors":[{"code":0,"message":"proxy failed"}]}', status=502)
