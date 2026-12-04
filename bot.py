@@ -13,7 +13,7 @@ from roblox import search_games, get_game_info
 
 TOKEN = os.getenv("BOT_TOKEN")          # токен из .env, не из кода
 WATCH_FILE = "watch.json"               # что наблюдаем: {user_id: [place_id, ...]}
-bot = Bot(token=TOKEN, proxy="http://104.248.229.186:8080")
+bot = Bot(token=TOKEN)
 dp = Dispatcher()
 
 
@@ -149,7 +149,7 @@ async def main():
     from proxy import start as _start_proxy
     await _start_proxy()
     asyncio.create_task(daily_check())
-    await dp.start_polling(bot)
+    await dp.start_polling(bot, handle_signals=False, timeout=60)
 
 
 if __name__ == "__main__":
